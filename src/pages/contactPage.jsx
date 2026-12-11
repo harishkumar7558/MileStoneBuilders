@@ -9,8 +9,6 @@ import { CONTACT, whatsappLink } from "@/data/site"
 import Footer from "@/layouts/Footer"
 import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
 
-const MAP_QUERY = encodeURIComponent(CONTACT.address)
-
 const CHANNELS = [
   { icon: Phone, label: "Call us", value: CONTACT.phones[0].display, href: CONTACT.phones[0].href, extra: CONTACT.phones[1] && { value: CONTACT.phones[1].display, href: CONTACT.phones[1].href } },
   { icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", href: whatsappLink(), accent: true },
@@ -109,32 +107,34 @@ const ContactPage = () => (
             </ol>
           </Reveal>
 
-          <Reveal delay={0.1} className="overflow-hidden rounded-3xl border border-ink-900/[0.08] bg-white shadow-soft">
-            <div className="relative h-56 bg-ink-100">
-              <iframe
-                title="Milestone Builders office location"
-                src={`https://maps.google.com/maps?q=${MAP_QUERY}&z=14&output=embed`}
-                className="absolute inset-0 h-full w-full border-0 grayscale-[40%]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-            <div className="p-6">
-              <p className="t-eyebrow text-ink-400">Head office</p>
-              <p className="mt-2 flex gap-3 text-[15px] leading-relaxed text-ink-700">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                {CONTACT.address}
-              </p>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-5 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-900 hover:text-brand-700"
-              >
-                <Navigation className="h-4 w-4 text-brand-600 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" /> Get directions
-              </a>
-            </div>
-          </Reveal>
+          {CONTACT.offices.map(({ label, address }) => (
+            <Reveal key={address} delay={0.1} className="overflow-hidden rounded-3xl border border-ink-900/[0.08] bg-white shadow-soft">
+              <div className="relative h-56 bg-ink-100">
+                <iframe
+                  title={`Milestone Builders – ${label}`}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=14&output=embed`}
+                  className="absolute inset-0 h-full w-full border-0 grayscale-[40%]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <div className="p-6">
+                <p className="t-eyebrow text-ink-400">{label}</p>
+                <p className="mt-2 flex gap-3 text-[15px] leading-relaxed text-ink-700">
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                  {address}
+                </p>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-5 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-900 hover:text-brand-700"
+                >
+                  <Navigation className="h-4 w-4 text-brand-600 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" /> Get directions
+                </a>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

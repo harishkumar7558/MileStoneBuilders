@@ -112,10 +112,12 @@ const Footer = () => (
               <Instagram className="h-4 w-4 text-brand-300" aria-hidden="true" /> {CONTACT.instagram.handle}
             </a>
           </li>
-          <li className="flex gap-3 pt-2 leading-relaxed text-white/70">
-            <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
-            {CONTACT.address}
-          </li>
+          {CONTACT.offices.map(({ address }) => (
+            <li key={address} className="flex gap-3 pt-2 leading-relaxed text-white/70">
+              <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+              {address}
+            </li>
+          ))}
         </ul>
       </div>
     </div>

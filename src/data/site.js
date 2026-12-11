@@ -29,7 +29,10 @@ export const CONTACT = {
   ],
   emails: ["milestonegeo@gmail.com", "milestonegeoservice@gmail.com"],
   instagram: { handle: "@milestonebuilders1", href: "https://www.instagram.com/milestonebuilders1" },
-  address: "3/328 Victoria Nagar, Ittery Road, Puthukulam, Reddiyarpatti, Tirunelveli - 627007, India",
+  offices: [
+    { label: "Head office", address: "3/328 Victoria Nagar, Ittery Road, Puthukulam, Reddiyarpatti, Tirunelveli - 627007, India" },
+    { label: "Puducherry", address: "No. 42, New Street, Vambakeerapalayam, Puducherry – 605001, India" },
+  ],
   serviceAreas: ["Tirunelveli", "Chennai", "Puducherry", "Thoothukudi", "Across Tamil Nadu"],
   defaultWhatsappMessage: "Hi, I came from your website! I need some information about your services.",
 }
